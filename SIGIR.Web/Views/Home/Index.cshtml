@@ -1,0 +1,27 @@
+@model InicioVm
+@{ ViewData["Title"] = "Panel gerencial"; }
+<div class="headline"><div><p class="eyebrow">CONTROL DE OPERACIONES</p><h1>Panel gerencial</h1><p class="muted">Inventario y ventas de repuestos en un solo lugar.</p></div><a class="button" asp-controller="Productos" asp-action="Crear">+ Nuevo repuesto</a></div>
+<div class="stats">
+  <div class="stat"><span>Referencias de repuestos</span><strong>@Model.TiposDeRepuestos</strong></div>
+  <div class="stat"><span>Unidades en existencia</span><strong>@Model.UnidadesEnStock</strong></div>
+  <div class="stat"><span>Ventas registradas</span><strong>L @Model.VentasRegistradas.ToString("N2")</strong></div>
+  <div class="stat"><span>Ingreso potencial del stock</span><strong>L @Model.ValorPotencialVenta.ToString("N2")</strong></div>
+</div>
+<div class="mini-metrics"><span>Movimientos registrados: <b>@Model.MovimientosRegistrados</b></span><span>Referencias con stock bajo (0–2): <b>@Model.ProductosStockBajo</b></span></div>
+<div class="callout">Ganancia bruta <strong>estimada</strong> si se vendiera todo el inventario al precio listado: <strong>L @Model.GananciaBrutaEstimada.ToString("N2")</strong>. Cálculo mediante costo promedio móvil de las entradas y ventas registradas. No incluye renta, salarios, envíos ni impuestos.</div>
+@if (Model.MasVendidos.Any())
+{
+<div class="sectionhead"><h2>Repuestos más vendidos (unidades)</h2></div>
+<div class="card sales-bars">
+@foreach (var v in Model.MasVendidos)
+{
+  <div class="sales-row"><div><b>@v.Codigo</b><span>@v.Nombre</span></div><div class="bar-shell"><span style="width:@(Math.Round(100.0 * v.Unidades / Model.MasVendidos.Max(x => x.Unidades), 0))%"></span></div><strong>@v.Unidades</strong></div>
+}
+</div>
+}
+<div class="sectionhead"><h2>Últimos movimientos</h2><a asp-controller="Movimientos" asp-action="Index">Ver todos →</a></div>
+<div class="card overflow"><table><thead><tr><th>Fecha (Honduras)</th><th>Repuesto</th><th>Operación</th><th>Cantidad</th></tr></thead><tbody>
+@if (!Model.UltimosMovimientos.Any()) { <tr><td colspan="4" class="muted">Todavía no hay movimientos. Registrá un repuesto para comenzar.</td></tr> }
+@foreach (var m in Model.UltimosMovimientos)
+{<tr><td>@m.FechaUtc.AddHours(-6).ToString("dd/MM/yyyy HH:mm")</td><td>@m.Producto.Codigo · @m.Producto.Nombre</td><td><span class="pill @(m.Tipo == TipoMovimiento.Venta ? "sale" : "entry")">@m.Tipo</span></td><td>@m.Cantidad</td></tr>}
+</tbody></table></div>

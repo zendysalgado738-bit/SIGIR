@@ -1,0 +1,9 @@
+@model IEnumerable<Producto>
+@{ ViewData["Title"] = "Inventario"; }
+<div class="headline"><div><p class="eyebrow">MÓDULO 01</p><h1>Inventario de repuestos</h1><p class="muted">Consultá los productos, sus compatibilidades y existencias.</p></div>@if (User.IsInRole("Administrador")) { <a class="button" asp-action="Crear">+ Registrar repuesto</a> }</div>
+<form method="get" class="search"><input type="search" name="buscar" value="@ViewBag.Buscar" placeholder="Buscar código, repuesto, marca o modelo..." /><button class="button secondary" type="submit">Buscar</button></form>
+<div class="card overflow"><table><thead><tr><th>Código</th><th>Repuesto</th><th>Compatibilidad</th><th>Stock</th><th>Precio unitario</th><th>Acciones</th></tr></thead><tbody>
+@if (!Model.Any()) { <tr><td colspan="6" class="muted">No hay productos. Empezá registrando tu primer repuesto.</td></tr> }
+@foreach (var p in Model)
+{<tr><td><strong>@p.Codigo</strong></td><td>@p.Nombre<br/><span class="muted tiny">@p.Categoria</span></td><td>@p.Marca @p.Modelo<br/><span class="muted tiny">@p.AnioDesde–@p.AnioHasta</span></td><td><strong class="@(p.Cantidad <= 2 ? "low" : "")">@p.Cantidad</strong></td><td>L @p.PrecioVenta.ToString("N2")</td><td class="actions">@if (User.IsInRole("Administrador")) { <a asp-action="Editar" asp-route-id="@p.Id">Editar</a><a asp-controller="Movimientos" asp-action="Registrar" asp-route-productoId="@p.Id" asp-route-tipo="Entrada">+ Entrada</a> }<a asp-controller="Movimientos" asp-action="Registrar" asp-route-productoId="@p.Id" asp-route-tipo="Venta">Vender</a></td></tr>}
+</tbody></table></div>

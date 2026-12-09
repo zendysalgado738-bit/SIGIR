@@ -1,0 +1,19 @@
+@model Producto
+@{ ViewData["Title"] = "Editar repuesto"; }
+<p class="eyebrow">MÓDULO 01</p><h1>Editar repuesto</h1><p class="muted">Stock actual: <strong>@Model.Cantidad</strong>. Las existencias solo cambian registrando entradas o ventas.</p>
+<form asp-action="Editar" asp-route-id="@Model.Id" method="post" class="card form-card">
+  <input type="hidden" asp-for="Id" />
+  <div asp-validation-summary="All" class="validation"></div>
+  <div class="form-grid">
+    <div class="field"><label asp-for="Codigo"></label><input asp-for="Codigo" /></div>
+    <div class="field"><label asp-for="Nombre"></label><input asp-for="Nombre" /></div>
+    <div class="field"><label asp-for="Categoria"></label><input asp-for="Categoria" /></div>
+    <div class="field"><label asp-for="Marca"></label><input asp-for="Marca" /></div>
+    <div class="field"><label asp-for="Modelo"></label><input asp-for="Modelo" /></div>
+    <div class="field"><label asp-for="AnioDesde"></label><input asp-for="AnioDesde" type="number" /></div>
+    <div class="field"><label asp-for="AnioHasta"></label><input asp-for="AnioHasta" type="number" /></div>
+    <div class="field"><label asp-for="Costo"></label><input asp-for="Costo" type="number" min="0" step="0.01" /></div>
+    <div class="field"><label asp-for="PrecioVenta"></label><input asp-for="PrecioVenta" type="number" min="0.01" step="0.01" /></div>
+  </div>
+  <div class="buttons"><button type="submit" class="button">Guardar cambios</button><a class="button secondary" asp-action="Index">Cancelar</a></div>
+</form>

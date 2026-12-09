@@ -1,0 +1,11 @@
+@model IngresarVm
+@{ ViewData["Title"] = "Ingresar"; }
+<p class="eyebrow">SEGURIDAD · DEMOSTRACIÓN</p>
+<h1>Acceso a SIGIR</h1>
+<p class="muted">Usuarios de práctica: admin y vendedor. Las claves se configuran en la ventana de inicio.</p>
+<form asp-action="Ingresar" method="post" class="card form-card" style="max-width:580px">
+  <div asp-validation-summary="All" class="validation"></div>
+  <div class="field"><label asp-for="Usuario"></label><input asp-for="Usuario" autocomplete="username" /></div>
+  <div class="field"><label asp-for="Clave">Contraseña</label><input asp-for="Clave" type="password" autocomplete="current-password" /></div>
+  <div class="buttons"><button class="button" type="submit">Ingresar</button></div>
+</form>

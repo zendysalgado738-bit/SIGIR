@@ -1,0 +1,8 @@
+@model IEnumerable<Movimiento>
+@{ ViewData["Title"] = "Movimientos"; }
+<div class="headline"><div><p class="eyebrow">OPERACIONES</p><h1>Historial de movimientos</h1><p class="muted">Entradas y ventas registradas; se muestran los últimos 100.</p></div><div class="buttons"><a class="button" asp-action="Registrar" asp-route-tipo="Entrada">+ Entrada</a><a class="button secondary" asp-action="Registrar" asp-route-tipo="Venta">+ Venta</a></div></div>
+<div class="card overflow"><table><thead><tr><th>Fecha (Honduras)</th><th>Tipo</th><th>Repuesto</th><th>Cantidad</th><th>Valor unitario (L)</th><th>Nota</th></tr></thead><tbody>
+@if (!Model.Any()) { <tr><td colspan="6" class="muted">Todavía no hay movimientos.</td></tr> }
+@foreach (var m in Model)
+{<tr><td>@m.FechaUtc.AddHours(-6).ToString("dd/MM/yyyy HH:mm")</td><td><span class="pill @(m.Tipo == TipoMovimiento.Venta ? "sale" : "entry")">@m.Tipo</span></td><td>@m.Producto.Codigo · @m.Producto.Nombre</td><td>@m.Cantidad</td><td>@m.PrecioUnitario.ToString("N2")</td><td>@(m.Nota ?? "—")</td></tr>}
+</tbody></table></div>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SIGIR</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" asp-controller="Home" asp-action="Index">SIGIR<span class="brand-dot">.</span><small>GUTIÉRREZ GROUP</small></a>
+    <nav>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-controller="Home" asp-action="Index">Dashboard</a>
+        }
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Productos" asp-action="Index">Inventario</a>
+            @if (User.IsInRole("Administrador"))
+            {
+                <a asp-controller="Movimientos" asp-action="Index">Movimientos</a>
+            }
+            <span class="tiny muted">@User.Identity.Name (@(User.IsInRole("Administrador") ? "Administrador" : "Vendedor"))</span>
+            <form asp-controller="Cuenta" asp-action="Salir" method="post" style="display:inline">
+                <button type="submit" class="button secondary">Salir</button>
+            </form>
+        }
+    </nav>
+</header>
+<div class="demo-ribbon">MVP académico · Datos guardados solo en esta computadora · No usar para operaciones reales</div>
+<main class="container">
+    @if (TempData["Ok"] is string ok)
+    {
+        <div class="alert success">@ok</div>
+    }
+    @RenderBody()
+</main>
+<footer class="footer">SIGIR 1.1 · Prototipo académico con roles · Datos locales · Sin facturación fiscal</footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
